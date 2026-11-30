@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://arhammuhmad774-rgb.github.io/the-best-construction-company/sitemap.xml

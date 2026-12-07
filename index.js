@@ -83,4 +83,40 @@ function hideContent() {
 
 }
 
+function showDateTime() {
 
+    // Create Date Object
+    let today = new Date();
+
+    // Get Date Information
+    let day = today.toLocaleDateString("en-US", {
+        weekday: "long"
+    });
+
+    let date = today.getDate();
+
+    let month = today.toLocaleDateString("en-US", {
+        month: "long"
+    });
+
+    let year = today.getFullYear();
+
+    // Get Current Time
+    let time = today.toLocaleTimeString("en-PK");
+
+    // Display Date
+    document.getElementById("currentDay").innerHTML =
+        "📅 " + day;
+
+    document.getElementById("currentDate").innerHTML =
+        date + " " + month + " " + year;
+
+    document.getElementById("currentTime").innerHTML =
+        "🕒 " + time;
+
+}
+
+// Update Every Second
+showDateTime();
+
+setInterval(showDateTime, 1000);

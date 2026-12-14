@@ -869,9 +869,9 @@ form.addEventListener("submit", async function(event) {
         });
 
         if (response.ok) {
-            if (typeof gtag === "function") {
-                gtag("event", "generate_lead");
-            }
+ window.dataLayer.push({
+    event: "generate_lead"
+  });
 
             message.textContent =
                 "Thank you! Your request has been submitted successfully.";

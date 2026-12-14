@@ -557,33 +557,69 @@
 </div>
 
 <div>
- <form action="https://formspree.io/f/xyezwyor">
- <fieldset>
-    <legend>Fil the Form</legend>
-  Name:<input type="text" placeholder="Please Enter Name" required="" autofocus=""/><br><br>
-    Phone Number:<input type="text" placeholder="Please Enter Phone No" required=""/><br><br>
-  Address: <textarea name="" id="" placeholder="Please Enter Your Address" required=""></textarea><br><br>
-    Emali:<input type="email" name="email" placeholder="Please Enter Emali" required=""/><br><br>
-    Age:<input type="number" name="Age" required=""/><br><br>
-    Project type:<select name="" id="">
- <option value="House Construction">House Construction</option>
- <option value="Commercial Building">Commercial Building</option>
- <option value="Renovation">Renovation</option>
- <option value="Plumbing Work">Plumbing Work</option>
- <option value="Electrical Work">Electrical Work</option>
- <option value="Other">Other</option>
-    </select><br><br>
-      Projet Location:<input type="text" placeholder="Please Enter Project Location" required=""/><br><br>
-        Project Details: <textarea name="" id="" placeholder="Tell us about your construction project..." required=""></textarea><br><br>
-        Project Map: <input type="file" name="image"/><br><br>
-  Gander: <input type="radio" value="m" name="Gander"/>Male
-  Gander: <input type="radio" value="f" name="Gander"/>female
-  Gander: <input type="radio" value="o" name="Gander"/>other <br><br>
-  Date:<input type="date" name="date" required=""/><br><br>
-  <input type="submit" value="submit Request"/><br><br>
- </fieldset>
- </form>
- </div>
+<form id="contactForm" action="https://formspree.io/f/xyezwyor" method="POST">
+
+    <fieldset>
+        <legend>Fill the Form</legend>
+
+        Name:
+        <input type="text" name="name" placeholder="Please Enter Name" required autofocus>
+        <br><br>
+
+        Phone Number:
+        <input type="tel" name="phone" placeholder="Please Enter Phone No" required>
+        <br><br>
+
+        Address:
+        <textarea name="address" placeholder="Please Enter Your Address" required></textarea>
+        <br><br>
+
+        Email:
+        <input type="email" name="email" placeholder="Please Enter Email" required>
+        <br><br>
+
+        Age:
+        <input type="number" name="age" required>
+        <br><br>
+
+        Project Type:
+        <select name="project_type" required>
+            <option value="House Construction">House Construction</option>
+            <option value="Commercial Building">Commercial Building</option>
+            <option value="Renovation">Renovation</option>
+            <option value="Plumbing Work">Plumbing Work</option>
+            <option value="Electrical Work">Electrical Work</option>
+            <option value="Other">Other</option>
+        </select>
+        <br><br>
+
+        Project Location:
+        <input type="text" name="project_location" placeholder="Please Enter Project Location" required>
+        <br><br>
+
+        Project Details:
+        <textarea name="project_details" placeholder="Tell us about your construction project..." required></textarea>
+        <br><br>
+        
+        Gender:
+        <input type="radio" value="Male" name="gender"> Male
+        <input type="radio" value="Female" name="gender"> Female
+        <input type="radio" value="Other" name="gender"> Other
+        <br><br>
+
+        Date:
+        <input type="date" name="date" required>
+        <br><br>
+
+        <input type="submit" value="Submit Request">
+        <br><br>
+
+        <p id="formMessage"></p>
+
+    </fieldset>
+
+</form>
+</div>
  <div>
 <section class="contact-section">
 
@@ -814,7 +850,44 @@
     </div>
 
 </footer>
-```
+<script>
+const form = document.getElementById("contactForm");
+const message = document.getElementById("formMessage");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    message.textContent = "Submitting your request...";
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+            if (typeof gtag === "function") {
+                gtag("event", "generate_lead");
+            }
+
+            message.textContent =
+                "Thank you! Your request has been submitted successfully.";
+
+            form.reset();
+        } else {
+            message.textContent =
+                "Submission failed. Please try again.";
+        }
+    } catch (error) {
+        message.textContent =
+            "Network error. Please try again.";
+    }
+});
+</script>
+
 
 
 </body>
